@@ -4,6 +4,7 @@
 , zlib
 , autoPatchelfHook
 , makeWrapper
+, installShellFiles
 , channel
 , release
 }:
@@ -27,7 +28,7 @@ stdenv.mkDerivation rec {
 
   dontBuild = true;
 
-  nativeBuildInputs = [ makeWrapper ]
+  nativeBuildInputs = [ makeWrapper installShellFiles ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib zlib ];
 
@@ -55,6 +56,19 @@ stdenv.mkDerivation rec {
     # Framework builds use cgo and therefore need a C compiler at runtime.
     wrapProgram "$out/libexec/bin/encore" \
       --prefix PATH : ${lib.makeBinPath [ stdenv.cc ]}
+  '';
+
+  # Generate from the wrapped CLI after platform fixups.
+  postPhases = lib.optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) "installCompletionsPhase";
+  installCompletionsPhase = ''
+    encore="$out/bin/${pname}"
+    for shell in bash fish zsh; do
+      if "$encore" completion "$shell" --help >/dev/null 2>&1; then
+        "$encore" completion "$shell" > "completion.$shell"
+        test -s "completion.$shell"
+        installShellCompletion --cmd "${pname}" "--$shell" "completion.$shell"
+      fi
+    done
   '';
 
   doInstallCheck = true;
