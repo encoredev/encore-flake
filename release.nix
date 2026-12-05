@@ -1,11 +1,11 @@
 # Auto-generated file, do not edit
 {
-  version = "1.58.10";
+  version = "1.58.11";
 
   checksums = {
-    "darwin_arm64" = "ff6d273f7949a64c428bcec79992b0b88ee04ba79a9c4ba31a34411d1681adc1";
-    "darwin_amd64" = "0725a5db577be4e2b74402853717cea05e25f6ae5538a854aeaf0c074b4f5418";
-    "linux_arm64" = "ec5c2e7d492ecb0dd2c9d99edcd4e9530c1e2964137319cfb573b4425f4c147a";
-    "linux_amd64" = "1c57b1fd01d7e534a8dfbae3919657062ff263a8dfd2fab8c18388d2e3d51b2d";
+    "darwin_arm64" = "c14483f258a24ce591d1dfd676c2c4e45d302d6d5032e4bfc9dc184136ffccc6";
+    "darwin_amd64" = "b34822a887aa97f30592d831bb3ac571a0562c233a8563b0684e755b17be5c29";
+    "linux_arm64" = "5647d80192f0ceed4a554fe743fef7a48395e31a683579cb260bf2f768743ab8";
+    "linux_amd64" = "5f25a4e72ed07ad12c1970200bc7fee4c7975b918269eb9794bb6b16f50b69cc";
   };
 }
