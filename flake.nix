@@ -9,6 +9,7 @@
     ,
     }:
     let
+      stableRelease = import ./release.nix;
       alphaRelease = import ./release-alpha.nix;
       betaRelease = import ./release-beta.nix;
       nightlyRelease = import ./release-nightly.nix;
@@ -26,7 +27,17 @@
       # output below is derived from it.
       overlays.default = final: prev:
         {
-          encore = final.callPackage ./encore.nix { };
+          # release.nix names an Encore v1 release until Encore v2's first
+          # stable release, and a v2 one after; their archives differ.
+          encore =
+            if nixpkgs.lib.versionAtLeast stableRelease.version "2"
+            then
+              final.callPackage ./encore-v2.nix
+                {
+                  channel = "stable";
+                  release = stableRelease;
+                }
+            else final.callPackage ./encore.nix { };
         }
         // nixpkgs.lib.optionalAttrs (alphaRelease != null) {
           encore-alpha = final.callPackage ./encore-v2.nix {
