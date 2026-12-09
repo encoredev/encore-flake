@@ -8,7 +8,7 @@
 , channel
 , release
 }:
-assert builtins.elem channel [ "alpha" "beta" "nightly" ];
+assert builtins.elem channel [ "stable" "alpha" "beta" "nightly" ];
 let
   platform = {
     "x86_64-linux" = { checksum = "linux_amd64"; target = "x86_64-unknown-linux-gnu"; };
@@ -18,7 +18,8 @@ let
   }.${stdenv.hostPlatform.system};
 in
 stdenv.mkDerivation rec {
-  pname = "encore-${channel}";
+  # Stable is the `encore` command itself; prereleases install beside it.
+  pname = if channel == "stable" then "encore" else "encore-${channel}";
   version = release.version;
 
   src = fetchurl {

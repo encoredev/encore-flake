@@ -68,6 +68,10 @@ v2 package keeps its Go toolchain, runtimes, and SDK modules in its own `libexec
 directory. The overlay exposes the same package names; the default package and
 Home Manager module continue to select stable.
 
+Stable is the `encore` package. It is built from Encore v1's archives while
+`release.nix` names a 1.x release and from Encore v2's (`encore-v2.nix`, as the
+`encore` command) once it names a 2.x one.
+
 `release.nix`, `release-alpha.nix`, and `release-beta.nix` track the channels
 separately. Releaser updates only the selected channel's version and checksums
 after uploading its archives. A `null` release record means the channel has not
