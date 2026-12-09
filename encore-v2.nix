@@ -50,6 +50,11 @@ stdenv.mkDerivation rec {
     # The CLI locates Go, CUE, and both SDK modules relative to its real binary.
     # Keep that layout private; expose only the channel command in a Nix profile.
     ln -s "$out/libexec/bin/encore" "$out/bin/${pname}"
+    # Git looks up the helper for encore:// remotes by name on PATH.
+    # Releases from before the helper existed, like 2.0.0-alpha.17, lack it.
+    if [ -e "$out/libexec/bin/git-remote-encore" ]; then
+      ln -s "$out/libexec/bin/git-remote-encore" "$out/bin/git-remote-encore"
+    fi
     runHook postInstall
   '';
 
@@ -85,5 +90,13 @@ stdenv.mkDerivation rec {
     license = lib.licenses.mpl20;
     mainProgram = pname;
     platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
+    # Any channel's git-remote-encore works against the platform, but equal
+    # priorities would make installing two channels together a collision.
+    priority = {
+      stable = 5;
+      beta = 6;
+      alpha = 7;
+      nightly = 8;
+    }.${channel};
   };
 }
