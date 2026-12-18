@@ -1,12 +1,12 @@
 # Auto-generated file, do not edit
 {
-  version = "2.1.0-nightly.20261217";
+  version = "2.1.0-nightly.20261218";
 
   checksums = {
-    "darwin_arm64" = "353d123e0ccad3093fc1fe8154d0da8121a970c3ad86246ff68302ec22723814";
-    "darwin_amd64" = "00e54602c4879e6484764c534b6b67daabc3886a25b54235cce4352bb09b3ff5";
-    "linux_arm64" = "223e9562214693d0c5899133db60c1aea49845ad77de49d1c75c5a494a503aca";
-    "linux_amd64" = "35c5260b4833653179cb4188cee1f75193d944a395804f95c606d4180b256f24";
+    "darwin_arm64" = "320a0307b6c089eeed656e58104d8868b6ab1f2aed4b35fe9cb589dab7b54ed4";
+    "darwin_amd64" = "e75d9bf41c0b59f86d5dacf332dd6e7e54370fefdc40e65899fd779bcc55584f";
+    "linux_arm64" = "38a7c98cd49ced337abcfe8b1c174aa55d786ba3c24e3352ca9cc15040fe0b54";
+    "linux_amd64" = "9db7fce016c777ff0429d9c842bc1176853aef9bb7852854d4177b4b55a8b929";
   };
 
   # The components.toml the CLI was built with.
